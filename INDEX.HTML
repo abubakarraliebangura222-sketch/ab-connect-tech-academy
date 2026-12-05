@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AB Connect Tech Academy - Learn programming online for free.">
+    <title>AB Connect Tech Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="script.JS">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" onclick="showPage('home')">
+        <span>AB</span> Connect
+        <small>TECH ACADEMY</small>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="navMenu">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('courses')">Courses</a>
+        <a href="#" onclick="showPage('playground')">Practice</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div class="hero-content">
+            <span class="tag">WELCOME TO AB CONNECT</span>
+            <h1>Learn Today.<br>
+                <span>Build Tomorrow.</span>
+            </h1>
+
+            <p>
+                Welcome to AB Connect Tech Academy, your online destination
+                for learning programming, technology and digital skills.
+                Start from zero and develop the skills to build your future.
+            </p>
+
+            <button onclick="showPage('courses')" class="btn">
+                Explore Courses →
+            </button>
+
+            <button onclick="showPage('about')" class="btn secondary">
+                Learn About Us
+            </button>
+        </div>
+
+        <div class="hero-card">
+            <div class="code-window">
+                <div class="window-top">
+                    <span></span><span></span><span></span>
+                    <p>index.html</p>
+                </div>
+                <pre><code><span class="pink">&lt;html&gt;</span>
+  <span class="pink">&lt;head&gt;</span>
+    <span class="blue">&lt;title&gt;</span>
+      My Future
+    <span class="blue">&lt;/title&gt;</span>
+  <span class="pink">&lt;/head&gt;</span>
+
+  <span class="pink">&lt;body&gt;</span>
+    <span class="green">&lt;h1&gt;</span>
+      Hello Developer!
+    <span class="green">&lt;/h1&gt;</span>
+  <span class="pink">&lt;/body&gt;</span>
+<span class="pink">&lt;/html&gt;</span></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div><h2>5+</h2><p>Programming Courses</p></div>
+        <div><h2>100%</h2><p>Beginner Friendly</p></div>
+        <div><h2>24/7</h2><p>Learn Anytime</p></div>
+    </div>
+
+    <div class="section">
+        <span class="tag">WHAT YOU WILL LEARN</span>
+        <h2>Explore Our Courses</h2>
+        <p class="section-description">
+            Learn the technologies used by developers around the world.
+        </p>
+        <div id="homeCourses" class="course-grid"></div>
+    </div>
+
+    <div class="callout">
+        <h2>Your Programming Journey Starts Here.</h2>
+        <p>Learn new skills, practise with examples and become a developer.</p>
+        <button class="btn" onclick="showPage('courses')">Start Learning</button>
+    </div>
+</section>
+
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+    <div class="page-heading">
+        <span class="tag">ABOUT OUR ACADEMY</span>
+        <h1>About AB Connect Tech Academy</h1>
+        <p>Connecting people with technology through education.</p>
+    </div>
+
+    <div class="about-content">
+        <div>
+            <h2>Our Story</h2>
+            <p>
+                AB Connect Tech Academy was established with a vision of
+                making technology education accessible to everyone.
+                We believe that anyone with curiosity, dedication and
+                access to learning resources can develop programming skills.
+            </p>
+
+            <p>
+                Our academy focuses on teaching programming from the
+                fundamentals to practical application. Students can
+                learn at their own pace using simple explanations,
+                examples and exercises.
+            </p>
+
+            <h2>Our Mission</h2>
+            <p>
+                Our mission is to empower young people and aspiring
+                developers with the knowledge and practical skills
+                needed to participate in the digital world.
+            </p>
+
+            <h2>Our Vision</h2>
+            <p>
+                To become a trusted technology learning platform that
+                inspires innovation, creativity and technological
+                development across Sierra Leone and beyond.
+            </p>
+        </div>
+
+        <div class="about-box">
+            <h2>Why Choose Us?</h2>
+            <div class="feature">✓ Beginner-friendly lessons</div>
+            <div class="feature">✓ Practical coding examples</div>
+            <div class="feature">✓ Learn at your own pace</div>
+            <div class="feature">✓ Multiple programming languages</div>
+            <div class="feature">✓ Exercises to improve your skills</div>
+            <div class="feature">✓ Accessible learning resources</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- COURSES PAGE -->
+<section id="courses" class="page">
+    <div class="page-heading">
+        <span class="tag">OUR PROGRAMMES</span>
+        <h1>Explore Our Courses</h1>
+        <p>Select a course to start learning step by step.</p>
+    </div>
+
+    <div id="allCourses" class="course-grid"></div>
+</section>
+
+
+<!-- LESSON PAGE -->
+<section id="lesson" class="page">
+    <div class="lesson-layout">
+        <aside class="lesson-sidebar">
+            <button onclick="showPage('courses')" class="back-btn">
+                ← All Courses
+            </button>
+            <h3 id="sidebarTitle">Course Lessons</h3>
+            <div id="lessonMenu"></div>
+        </aside>
+
+        <article class="lesson-content">
+            <span class="tag">AB CONNECT LEARNING</span>
+            <h1 id="lessonTitle"></h1>
+            <div id="lessonBody"></div>
+
+            <div class="lesson-navigation">
+                <button class="btn secondary" onclick="previousLesson()">
+                    ← Previous
+                </button>
+                <button class="btn" onclick="nextLesson()">
+                    Next Lesson →
+                </button>
+            </div>
+        </article>
+    </div>
+</section>
+
+
+<!-- PRACTICE PAGE -->
+<section id="playground" class="page">
+    <div class="page-heading">
+        <span class="tag">PRACTICAL LEARNING</span>
+        <h1>Code Playground</h1>
+        <p>Write code and see your HTML, CSS and JavaScript output.</p>
+    </div>
+
+    <div class="playground">
+        <div class="editor">
+            <label>HTML</label>
+            <textarea id="htmlCode"><h1>Hello Developer!</h1>
+<p>Welcome to AB Connect Tech Academy.</p>
+<button>Start Learning</button></textarea>
+
+            <label>CSS</label>
+            <textarea id="cssCode">body {
+    font-family: Arial;
+    text-align: center;
+    padding: 30px;
+}
+h1 {
+    color: blue;
+}
+button {
+    background: blue;
+    color: white;
+    padding: 12px;
+    border: none;
+}</textarea>
+
+            <label>JavaScript</label>
+            <textarea id="jsCode">console.log("Welcome to AB Connect!");</textarea>
+
+            <button class="btn" onclick="runCode()">Run Code ▶</button>
+        </div>
+
+        <div class="output">
+            <h3>Live Output</h3>
+            <iframe id="preview" title="Code output"></iframe>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">AB Connect Tech Academy</div>
+    <p>Empowering the next generation of developers.</p>
+    <p>© 2026 AB Connect Tech Academy. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
